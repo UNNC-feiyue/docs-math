@@ -2,7 +2,7 @@
 
 本仓库迁移自 [Phoenizard/GraduateForm](https://github.com/Phoenizard/GraduateForm)，保留完整 Git 提交历史，现由 UNNC Feiyue 项目维护。
 
-升学站位于 `site/`，使用仓库内的冻结数据离线生成，不依赖 SeaTable、Supabase 或 GitHub Actions Secret。计划部署地址：
+升学站位于 `site/`，使用仓库内的冻结数据离线生成，不依赖 SeaTable、Supabase 或 GitHub Actions Secret。部署地址：
 
 <https://unnc-feiyue.github.io/docs-math/>
 
