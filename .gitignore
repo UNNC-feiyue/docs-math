@@ -41,6 +41,7 @@ site/.cache/
 site/output/
 
 # Python
+.venv/
 __pycache__/
 *.pyc
 *.docx

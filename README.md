@@ -1,42 +1,39 @@
-# Fork 后部署升学站
+# UNNC Feiyue 数学系升学参考平台
 
-升学站（`site/`）是自包含的静态项目：数据冻结在仓库、构建离线、workflow 不依赖任何 Secret。Fork 后按以下步骤部署到你自己账户名下的 GitHub Pages。
+本仓库迁移自 [Phoenizard/GraduateForm](https://github.com/Phoenizard/GraduateForm)，保留完整 Git 提交历史，现由 UNNC Feiyue 项目维护。
 
-## 1. 启用 Actions
+升学站位于 `site/`，使用仓库内的冻结数据离线生成，不依赖 SeaTable、Supabase 或 GitHub Actions Secret。计划部署地址：
 
-Fork 来的仓库默认禁用 Actions（GitHub 安全策略）。进入你的 fork：
-**Settings → Actions → General → Actions permissions → 选 "Allow all actions and reusable workflows" → Save。**
+<https://unnc-feiyue.github.io/docs-math/>
 
-## 2. 改模板里的仓库地址
+## 自动部署
 
-编辑 `site/templates/mkdocs.jinja` 顶部，把 `Phoenizard` / `GraduateForm` 换成你自己的 GitHub 用户名与仓库名：
+修改并推送以下内容到 `main` 后，`publish-site` workflow 会自动生成 MkDocs 网站并发布到 `gh-pages` 分支：
 
-```yaml
-site_url: https://<你的用户名>.github.io/<你的仓库名>/
-repo_name: <你的用户名>/<你的仓库名>
-repo_url: https://github.com/<你的用户名>/<你的仓库名>/
-```
+- `site/**`
+- `.github/workflows/site.yml`
 
-指向原仓库的地址仅集中在这一个文件，可用以下命令确认已全部替换：
+也可以在 GitHub 的 **Actions → publish-site → Run workflow** 手动触发。
+
+首次发布产生 `gh-pages` 分支后，在仓库中打开：
+
+**Settings → Pages → Source: Deploy from a branch → `gh-pages` / `(root)` → Save**
+
+## 本地预览
 
 ```bash
-grep -rn "Phoenizard\|phoenizard" site/templates/
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r site/requirements.txt
+
+cd site
+python3 feiyue/maker.py
+cd output
+mkdocs serve
 ```
-
-## 3. 触发构建
-
-把上述改动 push 到你 fork 的 `main` 分支（改动落在 `site/**`，会自动触发），或到
-**Actions → publish-site → Run workflow** 手动触发一次。
-
-Workflow 会离线构建并用 `mkdocs gh-deploy --force` 把成品推到 **`gh-pages` 分支**。
-
-## 4. 开启 GitHub Pages
-
-首次部署后，`gh-pages` 分支才会出现。然后：
-**Settings → Pages → Source 选 "Deploy from a branch" → Branch 选 `gh-pages` / `(root)` → Save。**
-
-等一两分钟，站点上线于 **https://<你的用户名>.github.io/<你的仓库名>/**。
 
 ## 更新内容
 
-若要改文章、模板或资源，编辑 `site/` 下对应文件并 push，Action 会自动重建部署。若要换成你自己的一批数据，替换 `site/data/frozen/` 的 4 个 JSON。
+- 修改文章、模板或资源：编辑 `site/` 下对应文件并推送。
+- 替换申请数据：更新 `site/data/frozen/` 内的四个 JSON 文件。
+- 问卷前端位于仓库根目录，依赖 Supabase 配置；它不参与当前 GitHub Pages 构建。
